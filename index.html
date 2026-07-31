@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viet Huynh — structural &amp; systems engineering</title>
+<meta name="description" content="I build the software structural engineers actually run: bridge foundation optimizers, geotechnical pipelines, exam schedulers, and the agents around them.">
+<meta name="theme-color" content="#080D1C">
+<meta property="og:title" content="Viet Huynh — structural &amp; systems engineering">
+<meta property="og:description" content="Bridge foundations, RC sections, geotechnical pipelines, and the optimizers behind them.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Martian+Mono:wdth,wght@75..112.5,100..800&family=Public+Sans:wght@300..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23080D1C'/%3E%3Cpath d='M6 26V6h4l6 12 6-12h4v20' fill='none' stroke='%23FFC531' stroke-width='3'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<!-- ══ SVG defs: drawing hatches, borrowed from material fill conventions ══ -->
+<svg class="defs" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- concrete: stipple + aggregate -->
+    <pattern id="hx-1" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="4" r="1.1"/><circle cx="10" cy="9" r="1.1"/>
+      <path d="M8 2l2.4 3.4H5.6z" opacity=".55"/>
+    </pattern>
+    <!-- steel: 45 deg single hatch -->
+    <pattern id="hx-2" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="1.6" height="9"/>
+    </pattern>
+    <!-- fill / compacted: horizontal courses -->
+    <pattern id="hx-3" width="12" height="7" patternUnits="userSpaceOnUse">
+      <rect width="12" height="1.5"/><rect x="6" y="3.5" width="6" height="1.5" opacity=".5"/>
+    </pattern>
+    <!-- sand: stipple grid -->
+    <pattern id="hx-4" width="10" height="10" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1"/><circle cx="7" cy="7" r="1"/>
+    </pattern>
+    <linearGradient id="spectrum" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0"   stop-color="#2F5BFF"/>
+      <stop offset=".36" stop-color="#12D6A0"/>
+      <stop offset=".7"  stop-color="#FFC531"/>
+      <stop offset="1"   stop-color="#FF3D6E"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<!-- ══ SIGNATURE: borehole log. Scrolling drills through the strata. ══ -->
+<aside class="log" aria-hidden="true">
+  <div class="log-head">BH-01</div>
+  <div class="log-col">
+    <div class="log-strata">
+      <div class="stratum" data-i="1"><svg viewBox="0 0 40 100" preserveAspectRatio="none"><rect width="40" height="100" fill="url(#hx-1)"/></svg></div>
+      <div class="stratum" data-i="2"><svg viewBox="0 0 40 100" preserveAspectRatio="none"><rect width="40" height="100" fill="url(#hx-2)"/></svg></div>
+      <div class="stratum" data-i="3"><svg viewBox="0 0 40 100" preserveAspectRatio="none"><rect width="40" height="100" fill="url(#hx-3)"/></svg></div>
+      <div class="stratum" data-i="4"><svg viewBox="0 0 40 100" preserveAspectRatio="none"><rect width="40" height="100" fill="url(#hx-4)"/></svg></div>
+    </div>
+    <div class="log-bit" id="logBit"></div>
+  </div>
+  <div class="log-depth" id="logDepth">0.0<span>m</span></div>
+</aside>
+
+<main>
+
+<!-- ══ HERO ══ -->
+<header class="hero" id="top">
+  <div class="hero-txt">
+    <p class="eyebrow">Ha Noi &middot; civil &amp; software</p>
+    <h1>Viet<br><span class="h1-b">Huynh</span></h1>
+    <p class="thesis">I build the software structural engineers actually run.</p>
+    <p class="sub">Bridge pile foundations, RC section analysis, geotechnical pipelines &mdash; and the optimizers and agents wrapped around them.</p>
+    <nav class="jump">
+      <a href="#geo" class="chip c1">Structural</a>
+      <a href="#opt" class="chip c2">Optimization</a>
+      <a href="#plat" class="chip c3">Platforms</a>
+      <a href="#ai" class="chip c4">AI agents</a>
+    </nav>
+  </div>
+
+  <figure class="hero-fig">
+    <svg viewBox="0 0 520 560" role="img" aria-label="Axial load versus bending moment interaction diagram">
+      <g class="grid">
+        <path d="M60 60V500M60 500H460"/>
+        <path d="M60 140H460M60 220H460M60 300H460M60 380H460M60 460H460" class="fine"/>
+        <path d="M140 60V500M220 60V500M300 60V500M380 60V500" class="fine"/>
+      </g>
+      <path class="env" d="M60 62C150 66 232 150 268 244C292 306 300 340 262 392C226 440 150 472 60 496"/>
+      <g class="pts">
+        <path d="M104 200h14M111 193v14"/>
+        <path d="M158 268h14M165 261v14"/>
+        <path d="M122 348h14M129 341v14"/>
+        <path d="M196 316h14M203 309v14"/>
+        <path d="M92 424h14M99 417v14"/>
+      </g>
+      <g class="tick">
+        <text x="66" y="52">P<tspan class="s">o</tspan></text>
+        <text x="278" y="252">balance</text>
+        <text x="66" y="516">P<tspan class="s">t</tspan></text>
+        <text x="440" y="524" text-anchor="end">M</text>
+      </g>
+    </svg>
+    <figcaption>P&ndash;M interaction envelope &mdash; the shape every column check comes down to.</figcaption>
+  </figure>
+</header>
+
+<!-- ══ SECTION 1 ══ -->
+<section class="band b1" id="geo">
+  <div class="band-head">
+    <span class="depth">0.0 &ndash; 12.0 m</span>
+    <h2>Structural &amp; geotechnical</h2>
+    <p>Design-office tools for TEDI, Vietnam&rsquo;s national transport engineering consultancy.</p>
+  </div>
+  <div class="grid-cards">
+
+    <article class="card">
+      <h3>OptApp</h3>
+      <p class="does">Cuts pile count on bridge foundations.</p>
+      <p class="how">NSGA-II searches the layout; every surviving candidate is scored by the exact MCOC engine. No surrogate model &mdash; contractors only accept exact numbers.</p>
+      <ul class="meta">
+        <li>v1.10.0</li><li>42 commits</li><li>Python &middot; Tkinter</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <h3>TEDI-Vision</h3>
+      <p class="does">Reads borehole PDFs, writes the pile-capacity table.</p>
+      <p class="how">Deterministic rule engine on TCVN 11823-10:2017, plus a REVIEW sheet flagging every cell an engineer must check. It reads &mdash; it does not guess.</p>
+      <ul class="meta">
+        <li>18K labelled crops</li><li>28 commits</li><li>Python &middot; OCR</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <h3>TEDI-BRAIN</h3>
+      <p class="does">Flags expired standards cited in design dossiers.</p>
+      <p class="how">Resolves every TCVN/QCVN and legal reference in a bridge or road submission against its current status, then reports what is dead.</p>
+      <ul class="meta">
+        <li>16 commits</li><li>64 modules</li><li>Python</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <h3>geosct</h3>
+      <p class="does">Pile capacity as an importable library.</p>
+      <p class="how">Soil-profile in, capacity out. YAML-configured, CLI-driven, so the same calculation runs in a notebook and in a pipeline.</p>
+      <ul class="meta">
+        <li>77 modules</li><li>Python</li>
+      </ul>
+    </article>
+
+  </div>
+</section>
+
+<!-- ══ SECTION 2 ══ -->
+<section class="band b2" id="opt">
+  <div class="band-head">
+    <span class="depth">12.0 &ndash; 24.0 m</span>
+    <h2>Optimization &amp; research</h2>
+    <p>NP-hard problems with a deadline attached.</p>
+  </div>
+  <div class="grid-cards">
+
+    <article class="card">
+      <h3>SapLichThiWeb</h3>
+      <p class="does">Schedules every exam at Hanoi University of Science and Technology.</p>
+      <p class="how">Graph coloring to break conflicts, bin packing to fit rooms, simulated annealing to kill soft violations &mdash; with the solver&rsquo;s progress streaming into the browser.</p>
+      <ul class="meta">
+        <li>551 commits</li><li>2 years</li><li>.NET 8 &middot; Blazor</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <h3>SapLichThiResults</h3>
+      <p class="does">Benchmarks the schedulers against each other.</p>
+      <p class="how">Coloring heuristics versus move selectors across 36 result sets, so an algorithm choice is a measurement rather than an opinion.</p>
+      <ul class="meta">
+        <li>36 result sets</li><li>Python &middot; pandas</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <h3>BaoPhuCam</h3>
+      <p class="does">Places surveillance cameras for maximum coverage.</p>
+      <p class="how">Line-of-sight over a real master plan &mdash; buildings, trees and water all block. Fewest cameras that still cover the site. Deployed at Jackfruit Village.</p>
+      <ul class="meta">
+        <li>Deployed</li><li>856 render frames</li><li>Python</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <h3>Q1Paper</h3>
+      <p class="does">Reproducible build for a Q1 journal submission.</p>
+      <p class="how">XeLaTeX and BibTeX behind one <code>latexmk</code> command, figures regenerated from source, so the PDF is never hand-assembled.</p>
+      <ul class="meta">
+        <li>XeLaTeX</li><li>8 sections</li>
+      </ul>
+    </article>
+
+  </div>
+</section>
+
+<!-- ══ SECTION 3 ══ -->
+<section class="band b3" id="plat">
+  <div class="band-head">
+    <span class="depth">24.0 &ndash; 36.0 m</span>
+    <h2>Platforms</h2>
+    <p>Systems other people log into every day.</p>
+  </div>
+  <div class="grid-cards">
+
+    <article class="card">
+      <h3>STEMSquad</h3>
+      <p class="does">Runs a student organization end to end.</p>
+      <p class="how">Members, projects, finance, inventory, CRM and HR over 64 tables in 13 domains. Migration-first: the schema changes through <code>supabase/migrations</code> or it does not change.</p>
+      <ul class="meta">
+        <li>225 commits</li><li>4 contributors</li><li>React &middot; Supabase</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <h3>CoreBIM-AI Platform</h3>
+      <p class="does">Web platform for TEDI&rsquo;s CoreBIM-AI unit.</p>
+      <p class="how">Monorepo with a React 19 front end, an Express 5 API and an AI orchestration seam for internal models. One <code>docker compose up</code> brings up the whole stack.</p>
+      <ul class="meta">
+        <li>48 commits</li><li>Docker monorepo</li><li>React 19 &middot; Express</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <h3>slay-hub</h3>
+      <p class="does">Check-in and admin console for a community org.</p>
+      <p class="how">Public landing page and attendance flow on one side, an admin console on the other, sharing a single Supabase schema.</p>
+      <ul class="meta">
+        <li>23 commits</li><li>TypeScript &middot; Supabase</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <h3>36streets</h3>
+      <p class="does">AI trip planner with drag-to-reorder itineraries.</p>
+      <p class="how">Swap a stop and the rest of the day reschedules around it. Flutter client, Go API, MongoDB, plus group expense splitting for people who travel together.</p>
+      <ul class="meta">
+        <li>Flutter &middot; Go</li><li>MongoDB &middot; Redis</li>
+      </ul>
+    </article>
+
+  </div>
+</section>
+
+<!-- ══ SECTION 4 ══ -->
+<section class="band b4" id="ai">
+  <div class="band-head">
+    <span class="depth">36.0 &ndash; 48.0 m</span>
+    <h2>AI agents</h2>
+    <p>Tool-calling loops in production, talking to real users.</p>
+  </div>
+  <div class="grid-cards two">
+
+    <article class="card">
+      <h3>Tieu Mich</h3>
+      <p class="does">A Discord butler that actually uses tools.</p>
+      <p class="how">Claude tool-calling loop over a RAG knowledge base, with minigames, voice tracking, a ticket queue and slash-command administration. The largest codebase here.</p>
+      <ul class="meta">
+        <li>570 commits</li><li>218 Python modules</li><li>Claude API</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <h3>new-mcoin</h3>
+      <p class="does">Discord economy game with progression and auctions.</p>
+      <p class="how">Sect systems, battlegrounds and blind auctions, balanced with daily decay so early players cannot run away with the economy.</p>
+      <ul class="meta">
+        <li>99 commits</li><li>5 contributors</li><li>Python</li>
+      </ul>
+    </article>
+
+  </div>
+</section>
+
+<!-- ══ LEGEND (drawing convention: what each fill means) ══ -->
+<section class="band legend-band" id="skills">
+  <div class="band-head">
+    <span class="depth">Legend</span>
+    <h2>What I bring</h2>
+    <p>Five capabilities, in the order I reach for them.</p>
+  </div>
+
+  <ol class="legend">
+    <li class="l1">
+      <svg class="swatch" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="url(#hx-1)"/></svg>
+      <div>
+        <h3>Numerical engines</h3>
+        <p>RC and prestressed section analysis, moment&ndash;curvature, P&ndash;M and biaxial interaction, slenderness. Verified against reference engines to the last displayed digit.</p>
+      </div>
+    </li>
+    <li class="l2">
+      <svg class="swatch" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="url(#hx-2)"/></svg>
+      <div>
+        <h3>Optimization</h3>
+        <p>NSGA-II, simulated annealing, graph coloring, bin packing. Budgeted search when each evaluation is expensive and has to stay exact.</p>
+      </div>
+    </li>
+    <li class="l3">
+      <svg class="swatch" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="url(#hx-3)"/></svg>
+      <div>
+        <h3>AI systems</h3>
+        <p>LLM tool-calling agents, RAG retrieval, OCR and document pipelines. Deterministic rules where an answer must be defensible, models where it must be flexible.</p>
+      </div>
+    </li>
+    <li class="l4">
+      <svg class="swatch" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="url(#hx-4)"/></svg>
+      <div>
+        <h3>Full-stack delivery</h3>
+        <p>React and TypeScript, .NET 8 with Blazor, Supabase and Postgres, Flutter, Go, Docker. Migration-first schemas and documented decisions.</p>
+      </div>
+    </li>
+    <li class="l5">
+      <svg class="swatch" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="url(#hx-2)"/></svg>
+      <div>
+        <h3>Binary &amp; format analysis</h3>
+        <p>Decompilation, file-format recovery and oracle test harnesses &mdash; used to keep decades-old engineering calculations running on machines that no longer support them.</p>
+      </div>
+    </li>
+  </ol>
+</section>
+
+<!-- ══ TITLE BLOCK ══ -->
+<footer class="tb" id="contact">
+  <div class="tb-main">
+    <p class="tb-lbl">Get in touch</p>
+    <h2>Open to structural-software and optimization work.</h2>
+    <p class="tb-note">Most repositories below are private client or research work. Ask and I will walk you through any of them.</p>
+    <a class="tb-cta" href="https://github.com/viethuynh243">github.com/viethuynh243 &rarr;</a>
+  </div>
+
+  <dl class="tb-grid">
+    <div><dt>Repositories</dt><dd>19</dd></div>
+    <div><dt>Commits</dt><dd>2,132</dd></div>
+    <div><dt>Lines tracked</dt><dd>735K</dd></div>
+    <div><dt>Languages</dt><dd>12</dd></div>
+    <div><dt>Active since</dt><dd>2024</dd></div>
+    <div><dt>Largest repo</dt><dd>570</dd></div>
+  </dl>
+
+  <div class="tb-bar">
+    <span>Drawn by V. Huynh</span>
+    <span>Sheet 1 of 1</span>
+    <span>Rev. 2026-08-01</span>
+    <span class="tb-src">Counts measured from local working copies, not GitHub API.</span>
+  </div>
+</footer>
+
+</main>
+<script src="app.js"></script>
+</body>
+</html>
