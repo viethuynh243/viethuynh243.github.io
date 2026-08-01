@@ -1,45 +1,40 @@
 # viethuynh243.github.io
 
-Personal site. Static — no build step.
-
-## Run locally
+Personal site — the long version of the profile README. Static, no build step.
 
 ```bash
-python -m http.server 8080
-# http://localhost:8080
+python -m http.server 8080   # http://localhost:8080
 ```
 
 ## Deploy
 
-Push to `main` on a repo named exactly `viethuynh243.github.io`, then
-Settings → Pages → Source: **Deploy from a branch** → `main` / `(root)`.
-Live at `https://viethuynh243.github.io` within a minute.
+Repo must be named exactly `viethuynh243.github.io`.
+Settings → Pages → Deploy from a branch → `main` / `(root)`.
 
 ## Files
 
-| File | What it holds |
+| File | Holds |
 |---|---|
-| `index.html` | All content. Edit project cards here. |
-| `style.css` | Design tokens at the top (`:root`), then sections in page order. |
-| `app.js` | Borehole-log rail: scroll → drill depth, active stratum, card reveal. |
+| `index.html` | All content. Cards in page order. |
+| `style.css` | Tokens in `:root` (light + dark), then one block per card type. |
 
-## Design notes
+## Layout
 
-- **Palette** is an FEA stress spectrum (blue → teal → amber → red). Colour is not
-  decoration: each stop maps to one project domain, and the same stop is reused in
-  the rail, the section heading, the cards and the title block.
-- **Left rail** is a borehole log. Scrolling drills from 0.0 to 48.0 m; each stratum
-  is 12 m and one domain. Hatch fills follow drawing conventions (concrete stipple,
-  45° steel, courses, sand).
-- **Footer** is a drawing title block.
+Metrics-card style: one card, one job. Colour carries information — a hue per project
+domain (`--g1..--g4`), reused in the group heading and nowhere else.
+Follows `prefers-color-scheme`; both themes use GitHub's own palette.
 
-## Adding a project
+## Editing
 
-Copy one `<article class="card">` inside the right `<section class="band bN">`.
-Keep the shape: `h3` name, `.does` one line on what it does, `.how` two lines on how,
-`.meta` three facts. Colour comes from the parent band — nothing to set per card.
+- **Add a project** — copy a `<li>` in the right `.list`. Shape: `<b>` name,
+  `<span>` one line on what it does, `<em>` stack. Colour comes from the parent group.
+- **Language bar** — `.bar i` widths and `.legend` percentages must agree. Recompute
+  from a fresh line count; they are not generated.
+- **Numbers** — measured from local working copies on 2026-08-01, code lines only
+  (Markdown excluded). Repo count from the GitHub API, forks excluded.
 
-## Stats
+## Deliberately excluded
 
-Numbers in the title block were measured from local working copies on 2026-08-01,
-not from the GitHub API. Re-measure before changing them.
+`Response2000-RE`, `spColumn-RE` and `security-lab` are kept off the site. The
+capability appears under **What I bring** as "Binary & format analysis" — skill named,
+repos not.
