@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Viet Huynh</title>
-<meta name="description" content="Structural and systems engineer. Bridge foundation optimizers, geotechnical pipelines, schedulers, LLM agents.">
+<meta name="description" content="Structural and systems engineer. Bridge foundation engines, geotechnical pipelines, schedulers, LLM agents.">
 <meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,10 +24,10 @@
       </div>
       <a class="btn" href="https://github.com/viethuynh243">@viethuynh243</a>
     </div>
-    <p class="bio">I build the software structural engineers actually run &mdash; bridge foundations, RC sections, geotechnical pipelines, and the optimizers and agents around them.</p>
+    <p class="bio">I build the software structural engineers actually run: bridge foundations, RC sections, geotechnical pipelines, and the optimizers and agents around them.</p>
     <ul class="counters">
       <li><b>20</b><span>repos</span></li>
-      <li><b>2,132</b><span>commits</span></li>
+      <li><b>1,526</b><span>commits I authored</span></li>
       <li><b>592K</b><span>lines of code</span></li>
       <li><b>11</b><span>languages</span></li>
       <li><b>2024</b><span>active since</span></li>
@@ -39,7 +39,7 @@
     <!-- languages -->
     <section class="card">
       <h2>Languages</h2>
-      <div class="bar" role="img" aria-label="Python 53.7 percent, C and C++ 19.3, C sharp 13.8, TypeScript 3.9, JavaScript 3.6, SQL 2.0, other 3.7">
+      <div class="bar" role="img" aria-label="Python 53.7 percent, C and C++ 19.3, C sharp 13.8, TypeScript 3.9, JavaScript 3.6, SQL 2.0, Dart 1.5, CSS 0.9, Go 0.7, PowerShell 0.4, Shell 0.1">
         <i style="--w:53.73%;--c:#3572A5"></i>
         <i style="--w:19.34%;--c:#f34b7d"></i>
         <i style="--w:13.75%;--c:#178600"></i>
@@ -47,7 +47,10 @@
         <i style="--w:3.61%;--c:#f1e05a"></i>
         <i style="--w:2.00%;--c:#e38c00"></i>
         <i style="--w:1.50%;--c:#00B4AB"></i>
-        <i style="--w:2.17%;--c:#8b96b0"></i>
+        <i style="--w:0.89%;--c:#663399"></i>
+        <i style="--w:0.73%;--c:#00ADD8"></i>
+        <i style="--w:0.42%;--c:#5391FE"></i>
+        <i style="--w:0.14%;--c:#89e051"></i>
       </div>
       <ul class="legend">
         <li><i style="--c:#3572A5"></i>Python<em>53.7%</em></li>
@@ -57,22 +60,26 @@
         <li><i style="--c:#f1e05a"></i>JavaScript<em>3.6%</em></li>
         <li><i style="--c:#e38c00"></i>SQL<em>2.0%</em></li>
         <li><i style="--c:#00B4AB"></i>Dart<em>1.5%</em></li>
-        <li><i style="--c:#8b96b0"></i>Go, CSS, Shell<em>2.2%</em></li>
+        <li><i style="--c:#663399"></i>CSS<em>0.9%</em></li>
+        <li><i style="--c:#00ADD8"></i>Go<em>0.7%</em></li>
+        <li><i style="--c:#5391FE"></i>PowerShell<em>0.4%</em></li>
+        <li><i style="--c:#89e051"></i>Shell<em>0.1%</em></li>
       </ul>
+      <p class="note">Every language listed, nothing rolled into an "other" bucket. Forks and prose files excluded.</p>
     </section>
 
     <!-- activity -->
     <section class="card">
-      <h2>Most active repositories</h2>
+      <h2>Commits I authored, by repository</h2>
       <ul class="bars">
-        <li><span>tieu-mich</span><i style="--w:100%"></i><em>570</em></li>
-        <li><span>SapLichThiWeb</span><i style="--w:96.7%"></i><em>551</em></li>
-        <li><span>STEMSquad</span><i style="--w:39.5%"></i><em>225</em></li>
-        <li><span>new-mcoin</span><i style="--w:17.4%"></i><em>99</em></li>
-        <li><span>CoreBIM-AI</span><i style="--w:8.4%"></i><em>48</em></li>
-        <li><span>OptApp</span><i style="--w:7.4%"></i><em>42</em></li>
+        <li><span>tieu-mich</span><i style="--w:100%"></i><em>583</em></li>
+        <li><span>MCOC Python</span><i style="--w:78.9%"></i><em>460</em></li>
+        <li><span>STEMSquad</span><i style="--w:38.6%"></i><em>225</em></li>
+        <li><span>OptApp</span><i style="--w:9.1%"></i><em>53</em></li>
+        <li><span>CoreBIM-AI</span><i style="--w:8.2%"></i><em>48</em></li>
+        <li><span>TEDI-Vision</span><i style="--w:4.8%"></i><em>28</em></li>
       </ul>
-      <p class="note">Commits on the default working branch.</p>
+      <p class="note">Commits I wrote, not repository totals. Where a repo has several contributors, only my share is counted.</p>
     </section>
 
   </div>
@@ -83,7 +90,8 @@
 
     <h3 class="g1">Structural &amp; geotechnical</h3>
     <ul class="list">
-      <li><b>OptApp</b><span>Cuts pile count on bridge foundations. NSGA-II search, exact MCOC scoring.</span><em>Python</em></li>
+      <li><b>MCOC Python</b><span>Ports MCOC, the in-house spatial rigid pile-cap package, from VB6 to Python. Under 0.1% deviation from the original engine across the whole test corpus.</span><em>Python</em></li>
+      <li><b>OptApp</b><span>Cuts pile count on bridge foundations. NSGA-II search, exact MCOC scoring, no surrogate model.</span><em>Python</em></li>
       <li><b>TEDI-Vision</b><span>Borehole PDFs in, pile-capacity table out. Deterministic rules on TCVN 11823-10.</span><em>Python</em></li>
       <li><b>TEDI-BRAIN</b><span>Flags expired standards cited in bridge design dossiers.</span><em>Python</em></li>
       <li><b>geosct</b><span>Pile capacity as an importable library. Soil profile in, capacity out.</span><em>Python</em></li>
@@ -91,15 +99,14 @@
 
     <h3 class="g2">Optimization &amp; research</h3>
     <ul class="list">
-      <li><b>SapLichThiWeb</b><span>Schedules every exam at HUST. Graph coloring, bin packing, simulated annealing.</span><em>.NET 8</em></li>
       <li><b>BaoPhuCam</b><span>Places cameras for maximum coverage, line-of-sight over a real site plan.</span><em>Python</em></li>
-      <li><b>SapLichThiResults</b><span>Benchmarks the schedulers against each other across 36 result sets.</span><em>Python</em></li>
+      <li><b>SapLichThiWeb</b><span>Exam scheduling for HUST. Graph coloring, bin packing, simulated annealing. A team project.</span><em>.NET 8</em></li>
     </ul>
 
     <h3 class="g3">Platforms</h3>
     <ul class="list">
       <li><b>STEMSquad</b><span>Runs a student organization end to end. 64 tables, migration-first.</span><em>React</em></li>
-      <li><b>CoreBIM-AI</b><span>Web platform for TEDI&rsquo;s CoreBIM-AI unit. One compose file brings up the stack.</span><em>React 19</em></li>
+      <li><b>CoreBIM-AI</b><span>Web platform for TEDI's CoreBIM-AI unit. One compose file brings up the stack.</span><em>React 19</em></li>
       <li><b>slay-hub</b><span>Check-in and admin console for a community org.</span><em>TypeScript</em></li>
       <li><b>36streets</b><span>AI trip planner. Swap a stop, the day reschedules around it.</span><em>Flutter &middot; Go</em></li>
     </ul>
@@ -107,7 +114,22 @@
     <h3 class="g4">AI agents</h3>
     <ul class="list">
       <li><b>Tieu Mich</b><span>Discord butler on a Claude tool-calling loop with a RAG knowledge base.</span><em>Python</em></li>
-      <li><b>new-mcoin</b><span>Discord economy game with progression, auctions and daily decay.</span><em>Python</em></li>
+      <li><b>agentic-seo-marketing</b><span>Astro SSG engine plus a React dashboard, with GSC, GA4, Meta and TikTok connectors.</span><em>Astro</em></li>
+    </ul>
+  </section>
+
+  <!-- security -->
+  <section class="card">
+    <h2>Security</h2>
+    <p class="bio">A private lab kept reproducible across seven domains. Defensive and authorized-testing work only. Findings are verified exploitable before they are reported.</p>
+    <ul class="list">
+      <li><b>GRC</b><span>Control frameworks, policy mapping, audit evidence templates.</span><em></em></li>
+      <li><b>IAM</b><span>OIDC, SAML and OAuth, policy design, least-privilege review.</span><em></em></li>
+      <li><b>Cryptography</b><span>Algorithm selection, key management, protocol misuse review.</span><em></em></li>
+      <li><b>Cloud &amp; container</b><span>Platform hardening, compliance baselines, image and runtime checks.</span><em></em></li>
+      <li><b>DFIR &amp; threat intel</b><span>Case workflow, evidence handling, IOC feeds, forensic triage.</span><em></em></li>
+      <li><b>Reverse engineering</b><span>Static and dynamic analysis, instrumented labs, binary triage.</span><em></em></li>
+      <li><b>Web3</b><span>Contract audit workflow, exploit-class labs, review templates.</span><em></em></li>
     </ul>
   </section>
 
@@ -115,7 +137,7 @@
   <section class="card">
     <h2>What I bring</h2>
     <ul class="skills">
-      <li><b>Numerical engines</b><span>RC and prestressed sections, moment&ndash;curvature, P&ndash;M interaction, verified against reference engines.</span></li>
+      <li><b>Numerical engines</b><span>RC and prestressed sections, moment-curvature, P-M and biaxial interaction, verified against reference engines to the last displayed digit.</span></li>
       <li><b>Optimization</b><span>NSGA-II, simulated annealing, graph coloring, bin packing under an evaluation budget.</span></li>
       <li><b>AI systems</b><span>LLM tool-calling agents, RAG retrieval, OCR and document pipelines.</span></li>
       <li><b>Full-stack</b><span>React, TypeScript, .NET 8 with Blazor, Supabase, Postgres, Flutter, Go, Docker.</span></li>
@@ -123,7 +145,7 @@
     </ul>
   </section>
 
-  <p class="foot">Measured from local working copies on 2026-08-01, not the GitHub API. Most repositories are private &mdash; ask and I will walk you through any of them.</p>
+  <p class="foot">Commit counts and line counts measured from local working copies on 2026-08-01. Repository count from the GitHub API, forks excluded. Most repositories are private.</p>
 
 </main>
 </body>
