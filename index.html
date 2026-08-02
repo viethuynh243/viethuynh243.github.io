@@ -26,11 +26,10 @@
     </div>
     <p class="bio">I build the software structural engineers actually run: bridge foundations, RC sections, geotechnical pipelines, and the optimizers and agents around them.</p>
     <ul class="counters">
-      <li><b>20</b><span>repos</span></li>
-      <li><b>1,526</b><span>commits I authored</span></li>
-      <li><b>592K</b><span>lines of code</span></li>
-      <li><b>11</b><span>languages</span></li>
-      <li><b>2024</b><span>active since</span></li>
+      <li><b id="c-repos">20</b><span>repos</span></li>
+      <li><b id="c-commits">1,526</b><span>commits I authored</span></li>
+      <li><b id="c-langs">11</b><span>languages</span></li>
+      <li><b id="c-since">2024</b><span>active since</span></li>
     </ul>
   </section>
 
@@ -39,46 +38,15 @@
     <!-- languages -->
     <section class="card">
       <h2>Languages</h2>
-      <div class="bar" role="img" aria-label="Python 53.7 percent, C and C++ 19.3, C sharp 13.8, TypeScript 3.9, JavaScript 3.6, SQL 2.0, Dart 1.5, CSS 0.9, Go 0.7, PowerShell 0.4, Shell 0.1">
-        <i style="--w:53.73%;--c:#4a86c8"></i>
-        <i style="--w:19.34%;--c:#f07f9e"></i>
-        <i style="--w:13.75%;--c:#4aa564"></i>
-        <i style="--w:3.90%;--c:#6ba6e8"></i>
-        <i style="--w:3.61%;--c:#e8d15a"></i>
-        <i style="--w:2.00%;--c:#e8a33d"></i>
-        <i style="--w:1.50%;--c:#4ec8c0"></i>
-        <i style="--w:0.89%;--c:#9b7ad1"></i>
-        <i style="--w:0.73%;--c:#6cc9e0"></i>
-        <i style="--w:0.42%;--c:#7fa8e8"></i>
-        <i style="--w:0.14%;--c:#a8d47a"></i>
-      </div>
-      <ul class="legend">
-        <li><i style="--c:#4a86c8"></i>Python<em>53.7%</em></li>
-        <li><i style="--c:#f07f9e"></i>C / C++<em>19.3%</em></li>
-        <li><i style="--c:#4aa564"></i>C#<em>13.8%</em></li>
-        <li><i style="--c:#6ba6e8"></i>TypeScript<em>3.9%</em></li>
-        <li><i style="--c:#e8d15a"></i>JavaScript<em>3.6%</em></li>
-        <li><i style="--c:#e8a33d"></i>SQL<em>2.0%</em></li>
-        <li><i style="--c:#4ec8c0"></i>Dart<em>1.5%</em></li>
-        <li><i style="--c:#9b7ad1"></i>CSS<em>0.9%</em></li>
-        <li><i style="--c:#6cc9e0"></i>Go<em>0.7%</em></li>
-        <li><i style="--c:#7fa8e8"></i>PowerShell<em>0.4%</em></li>
-        <li><i style="--c:#a8d47a"></i>Shell<em>0.1%</em></li>
-      </ul>
+      <div class="bar" id="lang-bar" role="img" aria-label="Language mix"></div>
+      <ul class="legend" id="lang-legend"></ul>
       <p class="note">Every language listed, nothing rolled into an "other" bucket. Forks and prose files excluded.</p>
     </section>
 
     <!-- activity -->
     <section class="card">
       <h2>Commits I authored, by repository</h2>
-      <ul class="bars">
-        <li><span>tieu-mich</span><i style="--w:100%"></i><em>583</em></li>
-        <li><span>MCOC Python</span><i style="--w:78.9%"></i><em>460</em></li>
-        <li><span>STEMSquad</span><i style="--w:38.6%"></i><em>225</em></li>
-        <li><span>OptApp</span><i style="--w:9.1%"></i><em>53</em></li>
-        <li><span>CoreBIM-AI</span><i style="--w:8.2%"></i><em>48</em></li>
-        <li><span>TEDI-Vision</span><i style="--w:4.8%"></i><em>28</em></li>
-      </ul>
+      <ul class="bars" id="activity-bars"></ul>
       <p class="note">Commits I wrote, not repository totals. Where a repo has several contributors, only my share is counted.</p>
     </section>
 
@@ -145,8 +113,62 @@
     </ul>
   </section>
 
-  <p class="foot">Commit counts and line counts measured from local working copies on 2026-08-01. Repository count from the GitHub API, forks excluded. Most repositories are private.</p>
+  <p class="foot" id="foot">Commit and language numbers refresh nightly from the GitHub API. Where a repository has several contributors, only my share is counted. Forks excluded. Most repositories are private.</p>
 
 </main>
+
+<script>
+// Live numbers: one source of truth is data/stats.json in the profile repo, refreshed
+// nightly by its Metrics workflow. The page fetches it so the site can never drift from
+// the README. Static fallbacks in the HTML show if the fetch fails (offline/first load).
+(async () => {
+  const RAW = "https://raw.githubusercontent.com/viethuynh243/viethuynh243/main/data/stats.json";
+  let s;
+  try { s = await (await fetch(RAW, { cache: "no-store" })).json(); } catch { return; }
+  const d = s.display || {};
+  const set = (id, v) => { const el = document.getElementById(id); if (el && v != null) el.textContent = v; };
+  set("c-repos", d.repoCount);
+  set("c-commits", (d.totalCommits ?? 0).toLocaleString("en-US"));
+  set("c-langs", d.languageCount);
+  set("c-since", d.activeSince);
+
+  const langs = s.languages || [];
+  const bar = document.getElementById("lang-bar");
+  const legend = document.getElementById("lang-legend");
+  if (bar && legend && langs.length) {
+    bar.innerHTML = ""; legend.innerHTML = "";
+    bar.setAttribute("aria-label", langs.map((l) => `${l.name} ${l.pct} percent`).join(", "));
+    for (const l of langs) {
+      const i = document.createElement("i");
+      i.style.setProperty("--w", l.pct + "%");
+      i.style.setProperty("--c", l.color || "#888");
+      bar.appendChild(i);
+      const li = document.createElement("li");
+      const dot = document.createElement("i"); dot.style.setProperty("--c", l.color || "#888");
+      const em = document.createElement("em"); em.textContent = l.pct.toFixed(1) + "%";
+      li.append(dot, document.createTextNode(l.name), em);
+      legend.appendChild(li);
+    }
+  }
+
+  const bars = document.getElementById("activity-bars");
+  if (bars && (d.activity || []).length) {
+    bars.innerHTML = "";
+    for (const a of d.activity) {
+      const li = document.createElement("li");
+      const nm = document.createElement("span"); nm.textContent = a.display;
+      const i = document.createElement("i"); i.style.setProperty("--w", a.pct + "%");
+      const em = document.createElement("em"); em.textContent = a.mine;
+      li.append(nm, i, em);
+      bars.appendChild(li);
+    }
+  }
+
+  if (s.generatedAt) {
+    const f = document.getElementById("foot");
+    if (f) f.textContent = f.textContent.replace("nightly", "nightly (last: " + s.generatedAt + ")");
+  }
+})();
+</script>
 </body>
 </html>
