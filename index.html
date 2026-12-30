@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Viet Huynh</title>
-<meta name="description" content="Structural and systems engineer. Bridge foundation engines, geotechnical pipelines, schedulers, LLM agents.">
+<meta name="description" content="Software engineer with an applied mathematics background. Tools for bridge and geotechnical design, optimization, LLM agents.">
 <meta name="color-scheme" content="light">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,15 +20,15 @@
     <div class="p-top">
       <div>
         <h1>Viet Huynh</h1>
-        <p class="role">Structural &amp; systems engineer &middot; Ha Noi</p>
+        <p class="role">Software engineer &middot; Applied math &middot; Ha Noi</p>
       </div>
       <a class="btn" href="https://github.com/viethuynh243">@viethuynh243</a>
     </div>
-    <p class="bio">I build the software structural engineers actually run: bridge foundations, RC sections, geotechnical pipelines, and the optimizers and agents around them.</p>
+    <p class="bio">Software engineer at TEDI, with a B.S. in applied mathematics from Hanoi University of Science and Technology (2024). I joined TEDI in 2026 and learned bridge and geotechnical design on the job. I build the tools its engineers use: pile-layout optimizers, section analysis, and document pipelines checked against national standards.</p>
     <ul class="counters">
-      <li><b id="c-repos">20</b><span>repos</span></li>
-      <li><b id="c-commits">1,526</b><span>commits I authored</span></li>
-      <li><b id="c-langs">11</b><span>languages</span></li>
+      <li><b id="c-repos">38</b><span>repos</span></li>
+      <li><b id="c-commits">5,761</b><span>commits I authored</span></li>
+      <li><b id="c-langs">9</b><span>languages</span></li>
       <li><b id="c-since">2024</b><span>active since</span></li>
     </ul>
   </section>
@@ -40,7 +40,7 @@
       <h2>Languages</h2>
       <div class="bar" id="lang-bar" role="img" aria-label="Language mix"></div>
       <ul class="legend" id="lang-legend"></ul>
-      <p class="note">Every language listed, nothing rolled into an "other" bucket. Forks and prose files excluded.</p>
+      <p class="note">Share of code across the projects I track. Forks, prose files and languages under 0.1% excluded.</p>
     </section>
 
     <!-- activity -->
@@ -56,71 +56,54 @@
   <section class="card">
     <h2>Projects</h2>
 
-    <h3 class="g1">Structural &amp; geotechnical</h3>
+    <h3 class="g1">Structural and geotechnical, at TEDI</h3>
     <ul class="list">
-      <li><b>MCOC Python</b><span>Ports MCOC, the in-house spatial rigid pile-cap package, from VB6 to Python. Under 0.1% deviation from the original engine across the whole test corpus.</span><em>Python</em></li>
-      <li><b>OptApp</b><span>Cuts pile count on bridge foundations. NSGA-II search, exact MCOC scoring, no surrogate model.</span><em>Python</em></li>
-      <li><b>TEDI-Vision</b><span>Borehole PDFs in, pile-capacity table out. Deterministic rules on TCVN 11823-10.</span><em>Python</em></li>
-      <li><b>TEDI-BRAIN</b><span>Flags expired standards cited in bridge design dossiers.</span><em>Python</em></li>
-      <li><b>geosct</b><span>Pile capacity as an importable library. Soil profile in, capacity out.</span><em>Python</em></li>
+      <li><b>TEDI-Vision</b><span>Turns borehole logs into pile-capacity tables to TCVN 11823-10:2017, and flags the cells an engineer must check.</span><em>Python &middot; OCR</em></li>
+      <li><b>TEDI-BRAIN</b><span>Finds expired TCVN/QCVN standards and legal documents cited in bridge and road design dossiers.</span><em>Python</em></li>
+      <li><b>dim-engine</b><span>Automatic dimensioning for transport-infrastructure drawings.</span><em>Python</em></li>
+      <li><b>MCOC Python</b><span>Port of MCOC, TEDI's in-house rigid pile-cap analysis, from VB6. Within 0.1% of the original across the test suite. Co-authored.</span><em>Python &middot; Tkinter</em></li>
+      <li><b><a href="https://github.com/viethuynh243/OptApp">OptApp</a></b><span>Finds the fewest piles for a bridge foundation. NSGA-II, with every candidate scored by the real MCOC engine, not a surrogate.</span><em>Python &middot; Tkinter</em></li>
     </ul>
 
-    <h3 class="g2">Optimization &amp; research</h3>
+    <h3 class="g2">Optimization and research</h3>
     <ul class="list">
-      <li><b>BaoPhuCam</b><span>Places cameras for maximum coverage, line-of-sight over a real site plan.</span><em>Python</em></li>
-      <li><b>SapLichThiWeb</b><span>Exam scheduling for HUST. Graph coloring, bin packing, simulated annealing. A team project.</span><em>.NET 8</em></li>
+      <li><b>SapLichThiWeb</b><span>Exam scheduling for HUST: graph coloring, bin packing, simulated annealing. I designed the algorithm; the build is a team effort. Paper in review.</span><em>.NET 8 &middot; Blazor</em></li>
+      <li><b><a href="https://github.com/viethuynh243/BaoPhuCam">BaoPhuCam</a></b><span>Places surveillance cameras for maximum coverage, with line-of-sight around buildings and trees. Used for Jackfruit Village.</span><em>Python</em></li>
     </ul>
 
     <h3 class="g3">Platforms</h3>
     <ul class="list">
-      <li><b>STEMSquad</b><span>Runs a student organization end to end. 64 tables, migration-first.</span><em>React</em></li>
-      <li><b>CoreBIM-AI</b><span>Web platform for TEDI's CoreBIM-AI unit. One compose file brings up the stack.</span><em>React 19</em></li>
-      <li><b>slay-hub</b><span>Check-in and admin console for a community org.</span><em>TypeScript</em></li>
-      <li><b>36streets</b><span>AI trip planner. Swap a stop, the day reschedules around it.</span><em>Flutter &middot; Go</em></li>
+      <li><b>slay-hub</b><span>Check-in, CMS and admin console for a community organization. Team project.</span><em>TypeScript &middot; Supabase</em></li>
+      <li><b>CoreBIM-AI</b><span>Web platform for TEDI's CoreBIM-AI unit.</span><em>React 19 &middot; Express</em></li>
+      <li><b>STEMSquad</b><span>Runs a student organization: members, projects, finance, inventory, CRM and HR.</span><em>React &middot; Supabase</em></li>
     </ul>
 
-    <h3 class="g4">AI agents</h3>
+    <h3 class="g4">AI agents and tooling</h3>
     <ul class="list">
-      <li><b>Tieu Mich</b><span>Discord butler on a Claude tool-calling loop with a RAG knowledge base.</span><em>Python</em></li>
-      <li><b>agentic-seo-marketing</b><span>Astro SSG engine plus a React dashboard, with GSC, GA4, Meta and TikTok connectors.</span><em>Astro</em></li>
-    </ul>
-  </section>
-
-  <!-- security -->
-  <section class="card">
-    <h2>Security</h2>
-    <p class="bio">A private lab kept reproducible across seven domains. Defensive and authorized-testing work only. Findings are verified exploitable before they are reported.</p>
-    <ul class="list">
-      <li><b>GRC</b><span>Control frameworks, policy mapping, audit evidence templates.</span><em></em></li>
-      <li><b>IAM</b><span>OIDC, SAML and OAuth, policy design, least-privilege review.</span><em></em></li>
-      <li><b>Cryptography</b><span>Algorithm selection, key management, protocol misuse review.</span><em></em></li>
-      <li><b>Cloud &amp; container</b><span>Platform hardening, compliance baselines, image and runtime checks.</span><em></em></li>
-      <li><b>DFIR &amp; threat intel</b><span>Case workflow, evidence handling, IOC feeds, forensic triage.</span><em></em></li>
-      <li><b>Reverse engineering</b><span>Static and dynamic analysis, instrumented labs, binary triage.</span><em></em></li>
-      <li><b>Web3</b><span>Contract audit workflow, exploit-class labs, review templates.</span><em></em></li>
+      <li><b>tieu-mich</b><span>Discord assistant: Claude tool calling over a RAG knowledge base. The project I commit to most.</span><em>Python &middot; Claude API</em></li>
+      <li><b><a href="https://github.com/viethuynh243/video-studio">video-studio</a></b><span>Claude Code skill and 21-tool MCP server for cutting, dubbing, subtitling and checking video.</span><em>Python &middot; FFmpeg &middot; MCP</em></li>
+      <li><b><a href="https://github.com/viethuynh243/ZeroMem">ZeroMem</a></b><span>Long-term memory for Claude Code, with no LLM call in the pipeline.</span><em>Python &middot; BM25</em></li>
     </ul>
   </section>
 
   <!-- skills -->
   <section class="card">
-    <h2>What I bring</h2>
+    <h2>What I work with</h2>
     <ul class="skills">
-      <li><b>Numerical engines</b><span>RC and prestressed sections, moment-curvature, P-M and biaxial interaction, verified against reference engines to the last displayed digit.</span></li>
-      <li><b>Optimization</b><span>NSGA-II, simulated annealing, graph coloring, bin packing under an evaluation budget.</span></li>
-      <li><b>AI systems</b><span>LLM tool-calling agents, RAG retrieval, OCR and document pipelines.</span></li>
-      <li><b>Full-stack</b><span>React, TypeScript, .NET 8 with Blazor, Supabase, Postgres, Flutter, Go, Docker.</span></li>
-      <li><b>Binary &amp; format analysis</b><span>Decompilation, file-format recovery, oracle test harnesses for legacy calculations.</span></li>
+      <li><b>Engineering</b><span>Bridge foundations, RC and prestressed sections, geotechnical pipelines.</span></li>
+      <li><b>Research interests</b><span>Combinatorial and multi-objective optimization, scheduling, LLM agents, RAG, document AI.</span></li>
+      <li><b>Security</b><span>Private lab for defensive and authorized testing, from IAM and cloud to forensics and reverse engineering.</span></li>
+      <li><b>Stack</b><span>Python, TypeScript, C# / .NET, SQL, Dart / Flutter, Go, React, Supabase, Docker, Claude API / MCP.</span></li>
     </ul>
   </section>
 
-  <p class="foot" id="foot">Commit and language numbers refresh nightly from the GitHub API. Where a repository has several contributors, only my share is counted. Forks excluded. Most repositories are private.</p>
+  <p class="foot" id="foot">Numbers from the GitHub API, as of <span id="as-of">2026-11-11</span>. Open to structural-software and optimization work. Most repositories are private; ask and I will walk you through any of them.</p>
 
 </main>
 
 <script>
 // Live numbers: one source of truth is data/stats.json in the profile repo, refreshed
-// nightly by its Metrics workflow. The page fetches it so the site can never drift from
-// the README. Static fallbacks in the HTML show if the fetch fails (offline/first load).
+// by its Metrics workflow. The page fetches it so the numbers match the README. Static fallbacks in the HTML show if the fetch fails (offline/first load).
 (async () => {
   const RAW = "https://raw.githubusercontent.com/viethuynh243/viethuynh243/main/data/stats.json";
   let s;
@@ -129,10 +112,10 @@
   const set = (id, v) => { const el = document.getElementById(id); if (el && v != null) el.textContent = v; };
   set("c-repos", d.repoCount);
   set("c-commits", (d.totalCommits ?? 0).toLocaleString("en-US"));
-  set("c-langs", d.languageCount);
   set("c-since", d.activeSince);
 
-  const langs = s.languages || [];
+  const langs = (s.languages || []).filter((l) => l.pct >= 0.1);
+  if (langs.length) set("c-langs", langs.length);
   const bar = document.getElementById("lang-bar");
   const legend = document.getElementById("lang-legend");
   if (bar && legend && langs.length) {
@@ -164,10 +147,7 @@
     }
   }
 
-  if (s.generatedAt) {
-    const f = document.getElementById("foot");
-    if (f) f.textContent = f.textContent.replace("nightly", "nightly (last: " + s.generatedAt + ")");
-  }
+  set("as-of", s.generatedAt);
 })();
 </script>
 </body>

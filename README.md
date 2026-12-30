@@ -28,14 +28,11 @@ Follows `prefers-color-scheme`, and both themes use GitHub's own palette.
 
 - **Add a project**: copy a `<li>` in the right `.list`. Shape is `<b>` name,
   `<span>` one line on what it does, `<em>` stack. Colour comes from the parent group.
-- **Language bar**: the `.bar i` widths and the `.legend` percentages must agree.
-  Recompute both from a fresh line count. They are not generated.
-- **Numbers**: commits are commits I authored, not repository totals. Re-measure with
-  `git rev-list --count --all --author='viethuynh243'`. Line counts exclude prose.
-  Repository count comes from the GitHub API with forks excluded.
+  Keep the text in step with the `featured` projects in `data/projects.json` of the
+  profile repo.
+- **Numbers**: commits, languages and the date are fetched from `data/stats.json` in the
+  profile repo. The values in the HTML are only fallbacks. Languages under 0.1% are hidden.
 
 ## Deliberately excluded
 
-`Response2000-RE`, `spColumn-RE` and `security-lab` stay off the site. The capability
-still appears under **What I bring** as binary and format analysis: skill named,
-repositories not.
+Reverse-engineering work and the security lab: the skill is named, the repositories are not.
